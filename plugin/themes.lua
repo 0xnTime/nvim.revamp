@@ -7,6 +7,7 @@ vim.pack.add{{
 	name = "solarized-osaka"
 }}
 vim.pack.add{("https://github.com/ellisonleao/gruvbox.nvim")}
+vim.pack.add{"https://github.com/RRethy/base16-nvim"}
 
 require("rose-pine").setup({
 	styles = {
@@ -31,4 +32,7 @@ require("gruvbox").setup({
 	  transparent_mode = true
 })
 
-vim.cmd.colorscheme("gruvbox")
+local ok, matugen = pcall(require, "matugen")
+if not (ok and pcall(matugen.setup)) then
+	vim.cmd.colorscheme("gruvbox")
+end
