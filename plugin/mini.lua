@@ -6,7 +6,6 @@ require('mini.notify').setup()
 require('mini.icons').setup()
 require('mini.pairs').setup()
 require('mini.hipatterns').setup()
-require('mini.indentscope').setup()
 require('mini.cursorword').setup()
 require('mini.trailspace').setup()
 

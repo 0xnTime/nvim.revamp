@@ -48,3 +48,7 @@ keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left
 keymap.set("n", "<leader><leader>", function()
   vim.cmd("so")
 end)
+
+keymap.set("n", "bp", "<cmd>bp<cr>")
+keymap.set("n", "bn", "<cmd>bn<cr>")
+keymap.set("n", "bd", "<cmd>bd<cr>")

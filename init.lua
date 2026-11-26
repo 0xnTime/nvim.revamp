@@ -41,6 +41,3 @@ vim.g.mapleader = " "
 require("config.options")
 require("config.keymaps")
 require("config.statusline")
-
--- Noctalia/matugen colors are applied in plugin/themes.lua (after base16-nvim loads).
--- Keep this marker so the Noctalia hook doesn't re-append its snippet: pcall(require, 'matugen')
