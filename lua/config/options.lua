@@ -3,7 +3,14 @@ local opt = vim.opt
 -- You have to turn this one on :)
 opt.inccommand = "split"
 
-opt.guicursor = ""
+-- Solid white block cursor (rose pine cursor color), text under it uses the bg color
+opt.guicursor = "a:block-Cursor"
+local function set_cursor_hl()
+	local bg = vim.api.nvim_get_hl(0, { name = "Normal" }).bg
+	vim.api.nvim_set_hl(0, "Cursor", { fg = bg or 0x141517, bg = 0xffffff })
+end
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_cursor_hl })
+set_cursor_hl()
 
 -- Best search settings :)
 opt.smartcase = true

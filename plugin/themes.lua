@@ -1,38 +1,31 @@
-vim.pack.add{{
-	src = "https://github.com/rose-pine/neovim",
-	name = "rose-pine"
-}}
-vim.pack.add{{
-	src = "https://github.com/craftzdog/solarized-osaka.nvim",
-	name = "solarized-osaka"
-}}
-vim.pack.add{("https://github.com/ellisonleao/gruvbox.nvim")}
-vim.pack.add{"https://github.com/RRethy/base16-nvim"}
-
+vim.pack.add({
+	{
+		src = "https://github.com/rose-pine/neovim",
+		name = "rose-pine",
+	},
+})
 require("rose-pine").setup({
 	styles = {
-		transparency = true,
-		italic = false,
+		transparency = true
 	},
-
 	highlight_groups = {
-		Cursor = { fg = "base", bg = "#ffffff" },
-	}
-})
+		CurSearch = { fg = "base", bg = "leaf", inherit = false },
+		Search = { fg = "text", bg = "leaf", blend = 20, inherit = false },
 
-require("solarized-osaka").setup({
-	transparent = true,
-	styles = {
-		comments = { italic = false },
-		keywords = { italic = false },
+		-- mini.pick, styled like rose-pine's telescope example
+		MiniPickNormal = { fg = "subtle", bg = "none", inherit = false },
+		MiniPickBorder = { fg = "highlight_high", bg = "none", inherit = false },
+		MiniPickBorderBusy = { fg = "gold", bg = "none", inherit = false },
+		MiniPickBorderText = { fg = "muted", bg = "none", inherit = false },
+		MiniPickPrompt = { fg = "text", bg = "none", inherit = false },
+		MiniPickPromptPrefix = { fg = "text", bg = "none", bold = true, inherit = false },
+		MiniPickPromptCaret = { fg = "muted", bg = "none", inherit = false },
+		MiniPickMatchCurrent = { fg = "text", bg = "none", bold = true, inherit = false },
+		MiniPickMatchRanges = { fg = "rose", inherit = false },
+		MiniPickMatchMarked = { fg = "iris", bg = "none", inherit = false },
+		MiniPickHeader = { fg = "foam", bg = "none", inherit = false },
+		MiniPickCaret = { fg = "rose", bg = "none", inherit = false },
 	},
 })
 
-require("gruvbox").setup({
-	  transparent_mode = true
-})
-
-local ok, matugen = pcall(require, "matugen")
-if not (ok and pcall(matugen.setup)) then
-	vim.cmd.colorscheme("gruvbox")
-end
+vim.cmd("colorscheme rose-pine")
